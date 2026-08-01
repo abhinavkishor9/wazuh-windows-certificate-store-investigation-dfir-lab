@@ -1,2 +1,164 @@
 # wazuh-windows-certificate-store-investigation-dfir-lab
-DFIR investigation demonstrating Windows Certificate Store analysis using Wazuh Discover. Validates certificate-related activity through Event Viewer, PowerShell, and CAPI2 Operational logs while investigating Windows trust infrastructure and troubleshooting missing certificate events without using Sysmon.
+## Overview
+
+This Digital Forensics and Incident Response (DFIR) lab demonstrates how Windows Certificate Store activity can be investigated using native Windows logging and Wazuh Discover.
+
+Rather than relying on Sysmon, the investigation uses Windows Certificate Manager, CAPI2 Operational logs, Event Viewer, PowerShell, and Wazuh Discover to understand certificate-related activity and validate whether Windows generates forensic evidence during certificate operations.
+
+The investigation also demonstrates that certificate activity is not always logged by default, highlighting the importance of validating Windows logging before assuming SIEM collection issues.
+
+---
+
+# Executive Summary
+
+This investigation focused on understanding Windows Certificate Store activity and how certificate-related operations are recorded by the operating system.
+
+The investigation included:
+
+- Exploring the Windows Certificate Store
+- Reviewing trusted root certificates
+- Exporting a certificate safely
+- Investigating CAPI2 Operational logs
+- Validating events using PowerShell
+- Searching for certificate activity in Wazuh Discover
+- Troubleshooting missing certificate events
+
+The investigation emphasizes structured DFIR methodology by validating endpoint logging before relying on SIEM results.
+
+---
+
+# Learning Objectives
+
+- Understand the Windows Certificate Store.
+- Investigate certificate-related activity.
+- Explore CAPI2 Operational logs.
+- Validate logs using Event Viewer.
+- Verify events using PowerShell.
+- Investigate certificate activity using Wazuh Discover.
+- Troubleshoot missing certificate events.
+- Understand Windows trust infrastructure.
+
+---
+
+# Skills Demonstrated
+
+- Windows DFIR Investigation
+- Certificate Store Analysis
+- Windows Trust Infrastructure
+- Event Viewer Analysis
+- PowerShell Event Validation
+- CAPI2 Operational Log Investigation
+- Wazuh Discover Investigation
+- Timeline Reconstruction
+- Digital Evidence Documentation
+- DFIR Troubleshooting
+- MITRE ATT&CK Mapping
+
+---
+
+# Tools Used
+
+- Wazuh Dashboard (Discover)
+- Windows Certificate Manager (certmgr.msc)
+- Windows Event Viewer
+- Windows PowerShell
+- CAPI2 Operational Log
+- Wazuh Agent
+
+---
+
+# Lab Environment
+
+| Component | Details |
+|-----------|---------|
+| SIEM | Wazuh 4.12 |
+| Endpoint | Windows 11 Pro |
+| Server | Oracle Linux 9 |
+| Investigation Type | Windows DFIR |
+| Event Source | Microsoft-Windows-CAPI2/Operational |
+| Sysmon | Not Used |
+
+---
+
+# Investigation Scenario
+
+A Windows endpoint was examined to determine whether certificate-related activity generated forensic evidence.
+
+The investigation aimed to determine:
+
+- Whether certificate operations generated Windows events
+- Which certificate logs were available
+- Whether Wazuh collected certificate-related activity
+- Why expected certificate events might not appear
+
+---
+
+# Investigation Workflow
+
+1. Verify Wazuh agent connectivity.
+2. Open Windows Certificate Manager.
+3. Review Trusted Root certificates.
+4. Export a certificate safely.
+5. Review CAPI2 Operational logs.
+6. Validate events using PowerShell.
+7. Investigate Wazuh Discover.
+8. Troubleshoot missing events.
+9. Document findings.
+
+---
+
+# MITRE ATT&CK Mapping
+
+| Tactic | Technique | ID |
+|---------|-----------|----|
+| Defense Evasion | Subvert Trust Controls | T1553 |
+| Credential Access | Steal or Forge Certificates | T1649 |
+
+### Why Certificate Investigations Matter
+
+Attackers may abuse trusted certificates to bypass security controls, impersonate trusted entities, or sign malicious software. Understanding certificate-related activity helps analysts detect misuse of Windows trust mechanisms during incident response.
+
+---
+
+# Evidence Collected
+
+- Windows Certificate Store
+- Trusted Root Certificates
+- Event Viewer
+- CAPI2 Operational Log
+- PowerShell validation
+- Wazuh Discover searches
+
+---
+
+# Evidence Correlation
+
+| Evidence Source | Information Obtained | Investigation Value |
+|-----------------|---------------------|--------------------|
+| Certificate Manager | Certificate metadata | Primary evidence |
+| Event Viewer | CAPI2 activity | Endpoint validation |
+| PowerShell | Event validation | Independent verification |
+| Wazuh Discover | SIEM validation | Centralized evidence |
+
+---
+
+# Investigation Findings
+
+- Certificate Store contents were successfully examined.
+- Trusted Root certificates were reviewed.
+- A certificate was safely exported.
+- Windows generated limited or no CAPI2 events during the investigation.
+- Wazuh Discover was used to verify whether certificate-related activity was collected.
+- The investigation demonstrated that certificate operations are not always audited by default.
+
+---
+
+# Key Takeaways
+
+- Certificate activity is not always logged by Windows.
+- Event Viewer should always validate endpoint logging before SIEM analysis.
+- Wazuh can only collect events generated by Windows.
+- CAPI2 Operational logging may vary across Windows builds.
+- Understanding Windows trust infrastructure is valuable for DFIR investigations.
+
+---
